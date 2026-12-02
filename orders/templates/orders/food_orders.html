@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Order Tracker</title>
+</head>
+<body>
+
+    <h1>College Canteen - Food Order Tracker</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>S.No.</th>
+            <th>Customer Name</th>
+            <th>Food Item</th>
+            <th>Quantity</th>
+            <th>Price (₹)</th>
+            <th>Is Delivered</th>
+        </tr>
+
+        {% for order in orders %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.food_item }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.price }}</td>
+            <td>
+                {% if order.is_delivered %}
+                    Yes
+                {% else %}
+                    No
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
